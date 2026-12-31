@@ -1,9 +1,9 @@
 ﻿# This file defines a 3D Scene with objects, lighting, movement and effects
-SunPos: [50000, -50000, 5000]
+SunPos: [-50000, -50000, 13000]
 SunColor: [255,224,224]
-SunIntensity: 3
-AmbientColor: [255,255,255] 
-AmbientIntensity: 0.5
+SunIntensity: 4.0
+AmbientColor: [40,60,110] # dark violet
+AmbientIntensity: 0.75
 CameraPos: [0, 0, -1000] # Z:-1000 means out of the screen
 LookAt: [0, 0, 10000] # we're looking far into the screen
 
@@ -19,6 +19,7 @@ LookAt: [0, 0, 10000] # we're looking far into the screen
 #     ! if Orbit order exists, then ObjectGroup can use Orbit: [radius, min_angle, max_angle]
 #     !                                             and Offset: RandVec3[x,y,z]
 #  - [GoToState,         delay,  state_idx]  #! goto state_idx after delay seconds
+#  - [BuildSections]     #! stays till its hull sections are all built (see SectionSeconds below)
 
 # Supported object types:
 # All RoleName's such as "fighter", "corvette", "frigate", "cruiser", "capital", "station", etc..
@@ -28,70 +29,90 @@ LookAt: [0, 0, 10000] # we're looking far into the screen
 # Thruster plumes: a group's ThrusterFlashes: true|false turns them on or off.
 # Unset, ships listed under Objects show them and ships spawned from ObjectGroups do not.
 
+# An object listed under Objects can also have:
+#  Hulls: [Terran/Terran_Station, ...]  # one of these hulls at random, by the HullName in its .hull file,
+#                                       # in place of Type (Type is kept if none is found)
+#  SectionSeconds: 30        # a model cut into hull sections is built section by section, its core first,
+#                            # each section but the core in this many seconds, each touching one already started
+#  CoreSeconds: 60           # the core's seconds (left out, SectionSeconds)
+#  SectionGap: 10            # seconds from one section's start to the next one's, so several build at once
+#                            # (left out, SectionSeconds: one after the other)
+#  Spin: 1.5                 # degrees a second it turns about its own up axis
+
 Groups:
   - Group:
-    Name: WarpingPatrolFleet2
+    Name: StationBuild
     Empire: Random
     AI:
-      - [IdlingInDeepSpace, [5, 6]]
-      - [WarpingIn, [1, 1]]
-      - [CoastWithRotate, [30, 30], [0,0,0]]
-      - [WarpingOut, [1, 1]]
-      - [IdlingInDeepSpace, [23, 23]]
+      - [BuildSections]
+      - [ForwardCoast, [30]]
+      - [WarpingOut, [1]]
     Objects:
-       # fighter wing 1
-       Object: { Type: fighter, Speed: 200, Position: [0, 0, 0], Rotation: [-60, -20, -30] }
-       Object: { Type: fighter, Speed: 200, Position: [200, 200, -200], Rotation: [-60, -20, -30] }
-       Object: { Type: fighter, Speed: 200, Position: [-300, 400, -200], Rotation: [-60, -20, -30] }
-       Object: { Type: fighter, Speed: 200, Position: [300, -400, 200], Rotation: [-60, -20, -30] }
-       # fighter wing 2
-       Object: { Type: fighter, Speed: 220, Position: [800, 0, -800], Rotation: [-60, -20, -30] }
-       Object: { Type: fighter, Speed: 220, Position: [1000, 200, -1000], Rotation: [-60, -20, -30] }
-       Object: { Type: fighter, Speed: 220, Position: [1100, 400, -1000], Rotation: [-60, -20, -30] }
-       Object: { Type: fighter, Speed: 220, Position: [1100, 800, -1000], Rotation: [-60, -20, -30] }
-       # corvette escort
-       Object: { Type: corvette, Speed: 220, Position: [1600, 1500, -2000], Rotation: [-60, -20, -30] }
-       Object: { Type: corvette, Speed: 220, Position: [1600, 1200, -2500], Rotation: [-60, -20, -30] }
-       # fighter patrol
-       Object: { Type: fighter, Speed: 1000, Position: [6000, 4500, -10000], Rotation: [-60, -20, -30] }
-       Object: { Type: fighter, Speed: 1000, Position: [6200, 4400, -10000], Rotation: [-60, -20, -30] }
-       Object: { Type: fighter, Speed: 1000, Position: [6400, 4300, -10000], Rotation: [-60, -20, -30] }
-       Object: { Type: fighter, Speed: 1000, Position: [5800, 4600, -10000], Rotation: [-60, -20, -30] }
-       # frigate
-       Object: { Type: frigate, Speed: 230, Position: [700, 700, -1500], Rotation: [-60, -20, -30] }
-       Object: { Type: frigate, Speed: 230, Position: [1000, 200, -2500], Rotation: [-60, -20, -30] }
-       Object: { Type: frigate, Speed: 230, Position: [700, 1000, -2200], Rotation: [-60, -20, -30] }
-       # cruiser
-       Object: { Type: cruiser, Speed: 100, Position: [1000, 400, -1500], Rotation: [-60, -20, -30] }       
-       # big stuff
-       Object: { Type: battleship, Speed: 150, Position: [3000, 1000, -3400], Rotation: [-60, -20, -30] }
-       Object: { Type: capital, Speed: 100, Position: [900, 1000, -2500], Rotation: [-60, -20, -30] }
-    
-  - Group: 
-    Name: WarpingPatrolFleet1
-    Empire: Random
-    AI:
-      - [IdlingInDeepSpace, [44, 45]]
-      - [WarpingIn, [1, 1]]
-      - [CoastWithRotate, [15, 16], [0,0,0]]
-      - [WarpingOut, [1, 1]]
-    Objects:
-      # capitals
-      Object: { Type: capital, Speed: 10, Position: [100, 400, 3000], Rotation: [-120, 150, -20] }
-      Object: { Type: battleship, Speed: 15, Position: [-1500, 0, 3500], Rotation: [-120, 150, -20] }
-      # cruisers
-      Object: { Type: cruiser, Speed: 20, Position: [800, -600, 2000], Rotation: [-120, 150, -20] }
-      Object: { Type: cruiser, Speed: 20, Position: [-900, 200, 800], Rotation: [-120, 150, -20] }
-      Object: { Type: cruiser, Speed: 20, Position: [-1000, 1000, 3500], Rotation: [-120, 150, -20] }
-      # frigates
-      Object: { Type: frigate, Speed: 30, Position: [-200, -200, 1500], Rotation: [-120, 150, -20] }
-      Object: { Type: frigate, Speed: 30, Position: [200, 1000, 3000], Rotation: [-120, 150, -20] }
-      Object: { Type: frigate, Speed: 30, Position: [-800, -1000, 3500], Rotation: [-120, 150, -20] }
-      Object: { Type: frigate, Speed: 30, Position: [800, -1500, 3500], Rotation: [-120, 150, -20] }
-      # corvettes
-      Object: { Type: corvette, Speed: 100, Position: [-1900, -1000, 3500], Rotation: [-120, 150, -20] }
-      Object: { Type: corvette, Speed: 100, Position: [-2100, -1200, 3600], Rotation: [-120, 150, -20] }
-      
+      - { Type: station, Hulls: [Terran/Terran_Station, Cordrazine/Cordrazine_Station, Draylok/Draylok_Station, Kulrathi/Kulrathi_Station, Opteris/Opteris_Station, Pollops/Pollops_Station, Ralyeh/Ralyeh_Station, Vulfen/Vulfen_Station, Chukk/Chukk_Station, Dauntless/Dauntless_Station], SectionSeconds: 30, CoreSeconds: 60, SectionGap: 10, Spin: 1.5, Scale: 1, Speed: 0, Position: [-900, 100, 2400], Rotation: [-50, 0, 15] }
+
+  #- Group:
+  #  Name: WarpingPatrolFleet2
+  #  Empire: Random
+  #  AI:
+  #    - [IdlingInDeepSpace, [5, 6]]
+  #    - [WarpingIn, [1, 1]]
+  #    - [CoastWithRotate, [30, 30], [0,0,0]]
+  #    - [WarpingOut, [1, 1]]
+  #    - [IdlingInDeepSpace, [23, 23]]
+  #  Objects:
+  #     # fighter wing 1
+  #     Object: { Type: fighter, Speed: 200, Position: [0, 0, 0], Rotation: [-60, -20, -30] }
+  #     Object: { Type: fighter, Speed: 200, Position: [200, 200, -200], Rotation: [-60, -20, -30] }
+  #     Object: { Type: fighter, Speed: 200, Position: [-300, 400, -200], Rotation: [-60, -20, -30] }
+  #     Object: { Type: fighter, Speed: 200, Position: [300, -400, 200], Rotation: [-60, -20, -30] }
+  #     # fighter wing 2
+  #     Object: { Type: fighter, Speed: 220, Position: [800, 0, -800], Rotation: [-60, -20, -30] }
+  #     Object: { Type: fighter, Speed: 220, Position: [1000, 200, -1000], Rotation: [-60, -20, -30] }
+  #     Object: { Type: fighter, Speed: 220, Position: [1100, 400, -1000], Rotation: [-60, -20, -30] }
+  #     Object: { Type: fighter, Speed: 220, Position: [1100, 800, -1000], Rotation: [-60, -20, -30] }
+  #     # corvette escort
+  #     Object: { Type: corvette, Speed: 220, Position: [1600, 1500, -2000], Rotation: [-60, -20, -30] }
+  #     Object: { Type: corvette, Speed: 220, Position: [1600, 1200, -2500], Rotation: [-60, -20, -30] }
+  #     # fighter patrol
+  #     Object: { Type: fighter, Speed: 1000, Position: [6000, 4500, -10000], Rotation: [-60, -20, -30] }
+  #     Object: { Type: fighter, Speed: 1000, Position: [6200, 4400, -10000], Rotation: [-60, -20, -30] }
+  #     Object: { Type: fighter, Speed: 1000, Position: [6400, 4300, -10000], Rotation: [-60, -20, -30] }
+  #     Object: { Type: fighter, Speed: 1000, Position: [5800, 4600, -10000], Rotation: [-60, -20, -30] }
+  #     # frigate
+  #     Object: { Type: frigate, Speed: 230, Position: [700, 700, -1500], Rotation: [-60, -20, -30] }
+  #     Object: { Type: frigate, Speed: 230, Position: [1000, 200, -2500], Rotation: [-60, -20, -30] }
+  #     Object: { Type: frigate, Speed: 230, Position: [700, 1000, -2200], Rotation: [-60, -20, -30] }
+  #     # cruiser
+  #     Object: { Type: cruiser, Speed: 100, Position: [1000, 400, -1500], Rotation: [-60, -20, -30] }
+  #     # big stuff
+  #     Object: { Type: battleship, Speed: 150, Position: [3000, 1000, -3400], Rotation: [-60, -20, -30] }
+  #     Object: { Type: capital, Speed: 100, Position: [900, 1000, -2500], Rotation: [-60, -20, -30] }
+
+  #- Group:
+  #  Name: WarpingPatrolFleet1
+  #  Empire: Random
+  #  AI:
+  #    - [IdlingInDeepSpace, [44, 45]]
+  #    - [WarpingIn, [1, 1]]
+  #    - [CoastWithRotate, [15, 16], [0,0,0]]
+  #    - [WarpingOut, [1, 1]]
+  #  Objects:
+  #    # capitals
+  #    Object: { Type: capital, Speed: 10, Position: [100, 400, 3000], Rotation: [-120, 150, -20] }
+  #    Object: { Type: battleship, Speed: 15, Position: [-1500, 0, 3500], Rotation: [-120, 150, -20] }
+  #    # cruisers
+  #    Object: { Type: cruiser, Speed: 20, Position: [800, -600, 2000], Rotation: [-120, 150, -20] }
+  #    Object: { Type: cruiser, Speed: 20, Position: [-900, 200, 800], Rotation: [-120, 150, -20] }
+  #    Object: { Type: cruiser, Speed: 20, Position: [-1000, 1000, 3500], Rotation: [-120, 150, -20] }
+  #    # frigates
+  #    Object: { Type: frigate, Speed: 30, Position: [-200, -200, 1500], Rotation: [-120, 150, -20] }
+  #    Object: { Type: frigate, Speed: 30, Position: [200, 1000, 3000], Rotation: [-120, 150, -20] }
+  #    Object: { Type: frigate, Speed: 30, Position: [-800, -1000, 3500], Rotation: [-120, 150, -20] }
+  #    Object: { Type: frigate, Speed: 30, Position: [800, -1500, 3500], Rotation: [-120, 150, -20] }
+  #    # corvettes
+  #    Object: { Type: corvette, Speed: 100, Position: [-1900, -1000, 3500], Rotation: [-120, 150, -20] }
+  #    Object: { Type: corvette, Speed: 100, Position: [-2100, -1200, 3600], Rotation: [-120, 150, -20] }
+
   - Group:
     Name: BackgroundFreighters_LeftToRight
     DiverseShipEmpires: true

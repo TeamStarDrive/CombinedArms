@@ -79,10 +79,10 @@ VirtualSize: [1920,1080]
 Elements:
   - Panel:
     Name: background
-    Texture: MMenu/new_background.png # Textures/MMenu/xxxx.png
+    Texture: MainMenu/space-planet-saturn.png # Textures/MainMenu/xxxx.png
     Color: [1.0,1.0,1.0] # default color
-    AbsPos: [0, 0]
-    RelSize: [1, 0] # fill width, auto-detect height from aspect ratio
+    Cover: true # fill the screen at the picture's aspect, cut off on the sides away from AxisAlign
+    CoverHeight: 1265 # on screens below 1440 high, the top 1265 rows fill the screen and the rest is cut off the bottom
     # Draw depth controls when the UI element is being drawn:
     # Foreground   -- draw 2D on top of 3D objects -- default value
     # Background   -- draw 2D behind 3D objects
@@ -94,26 +94,7 @@ Elements:
     #                  CenterRight, BottomLeft, BottomCenter, BottomRight
     # Examples: Center will perfectly center to parent
     #           BottomLeft will completely align to bottom left corner
-    AxisAlign: TopLeft
-    
-  - Panel: 
-    Name: jupiter
-    Texture: MainMenu/space-planet-jupiter.png
-    Color: [1.0,1.0,1.0] # default color
-    AbsPos: [0, 0]
-    RelSize: [0, 1] # fill width, auto-detect height from aspect ratio
-    # Draw depth controls when the UI element is being drawn:
-    # Foreground   -- draw 2D on top of 3D objects -- default value
-    # Background   -- draw 2D behind 3D objects
-    # ForeAdditive -- Foreground + Additive alpha blend
-    # BackAdditive -- Background + Additive alpha blend
-    DrawDepth: Background
-    # Align our Pos and Axis to TopLeft (default)
-    # Possible Values: TopLeft, TopCenter, TopRight, CenterLeft, Center, 
-    #                  CenterRight, BottomLeft, BottomCenter, BottomRight
-    # Examples: Center will perfectly center to parent
-    #           BottomLeft will completely align to bottom left corner
-    AxisAlign: TopLeft
+    AxisAlign: TopRight
 
   - Panel:
     Name: stardrive_animated_logo
@@ -148,7 +129,7 @@ Elements:
         Children:
           - Panel:
             Name: blackbox_subver
-            Texture: MMenu/subver.png
+            Texture: MMenu/subver_saturn.png
             RelSize: [0, 0.75]
             RelPos: [0.013, -0.27]
             ParentAlign: BottomLeft

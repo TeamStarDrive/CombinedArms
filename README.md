@@ -39,6 +39,8 @@ Some of the assets used for module images come from:
 * http://simonboxer.com/2013/02/low-poly-3d-assets-from-concept-to-completion/
 * http://marinaortega.deviantart.com/art/UGR-camera-drone-574803602
 
+The main menu picture is [Cassini orbiting Saturn (Illustration)](https://science.nasa.gov/photojournal/cassini-orbiting-saturn-illustration), PIA22766. Credit: NASA/JPL-Caltech. For the menu it is extended at the bottom, and the Cassini spacecraft and a small moon are painted out.
+
 Sound design and the audio rework are by SELEVON (https://t.me/selevon).
 
 
