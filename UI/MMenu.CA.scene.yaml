@@ -14,12 +14,15 @@ LookAt: [0, 0, 10000] # we're looking far into the screen
 #  - [WarpingOut,        Range[delay] ]
 #  - [ForwardCoast,      Range[delay] ] #! object simply moves forward with spawn speed
 #  - [CoastWithRotate,   Range[delay], Vec3[rot_per_sec] ] # object rotates around its local axis and moves Forward with spawn speed, the Forward direction changes constantly with rotation
-#  - [Orbit,             Range[delay], Vec3[orbit_center], Vec3[move_vec], RandVec3[rot_per_sec] ]
+#  - [Orbit,             Range[delay], Vec3[orbit_center], left|right, RandVec3[rot_per_sec] ]
 #     ! moves around orbit center, optionally rotate around obj axis
 #     ! if Orbit order exists, then ObjectGroup can use Orbit: [radius, min_angle, max_angle]
 #     !                                             and Offset: RandVec3[x,y,z]
 #  - [GoToState,         delay,  state_idx]  #! goto state_idx after delay seconds
 #  - [BuildSections]     #! stays till its hull sections are all built (see SectionSeconds below)
+#  - [Turn,              Range[delay], yaw_per_sec, pitch_per_sec, bank_per_sec] #! turns about its own up axis (yaw,
+#     ! + to its right) and its own right axis (pitch, + up), in degrees a second, and moves forward with spawn speed;
+#     ! bank_per_sec, which can be left out, banks it to its right as it turns, and it stays banked
 
 # Supported object types:
 # All RoleName's such as "fighter", "corvette", "frigate", "cruiser", "capital", "station", etc..
@@ -29,15 +32,20 @@ LookAt: [0, 0, 10000] # we're looking far into the screen
 # Thruster plumes: a group's ThrusterFlashes: true|false turns them on or off.
 # Unset, ships listed under Objects show them and ships spawned from ObjectGroups do not.
 
+# A group's Empire can name another group listed above it: its ships then fly for the empire that group's ships
+# fly for now.
+
 # An object listed under Objects can also have:
-#  Hulls: [Terran/Terran_Station, ...]  # one of these hulls at random, by the HullName in its .hull file,
-#                                       # in place of Type (Type is kept if none is found)
+#  Hulls: [Terran/Terran_Station, ...]  # one of these hulls, by the HullName in its .hull file, of the group's
+#                                       # empire's race if one is, else any of them at random, in place of Type
+#                                       # (Type is kept if none is found)
 #  SectionSeconds: 30        # a model cut into hull sections is built section by section, its core first,
 #                            # each section but the core in this many seconds, each touching one already started
 #  CoreSeconds: 60           # the core's seconds (left out, SectionSeconds)
 #  SectionGap: 10            # seconds from one section's start to the next one's, so several build at once
 #                            # (left out, SectionSeconds: one after the other)
 #  Spin: 1.5                 # degrees a second it turns about its own up axis
+#  StartDelay: 5             # seconds out of sight before it starts, so the ships of a group can follow one another
 
 Groups:
   - Group:
@@ -49,6 +57,49 @@ Groups:
       - [WarpingOut, [1]]
     Objects:
       - { Type: station, Hulls: [Terran/Terran_Station, Cordrazine/Cordrazine_Station, Draylok/Draylok_Station, Kulrathi/Kulrathi_Station, Opteris/Opteris_Station, Pollops/Pollops_Station, Ralyeh/Ralyeh_Station, Vulfen/Vulfen_Station, Chukk/Chukk_Station, Dauntless/Dauntless_Station], SectionSeconds: 30, CoreSeconds: 60, SectionGap: 10, Spin: 1.5, Scale: 1, Speed: 0, Position: [-900, 100, 2400], Rotation: [-50, 0, 15] }
+
+  # a parade: one empire's ships come in from the left one after another, turn toward the camera and warp out;
+  # wingmen fly above and below their leader and follow its path a moment behind it, so a formation keeps its shape
+  - Group:
+    Name: Parade
+    Empire: Random
+    AI:
+      - [ForwardCoast, [25]]
+      - [Turn, [10], 7.5, -1.5, 4.5]
+      - [WarpingOut, [1]]
+      - [IdlingInDeepSpace, [20]]
+    Objects:
+      # fighters in a diamond
+      - { Type: fighter, Scale: 1, Speed: 200, Position: [-5000, -700, 5000], Rotation: [0, 80, 90], StartDelay: 0 }
+      - { Type: fighter, Scale: 1, Speed: 200, Position: [-5000, -850, 5000], Rotation: [0, 80, 90], StartDelay: 1.3 }
+      - { Type: fighter, Scale: 1, Speed: 200, Position: [-5000, -550, 5000], Rotation: [0, 80, 90], StartDelay: 1.3 }
+      - { Type: fighter, Scale: 1, Speed: 200, Position: [-5000, -700, 5000], Rotation: [0, 80, 90], StartDelay: 2.6 }
+      # three corvettes
+      - { Type: corvette, Scale: 1, Speed: 200, Position: [-5000, -700, 5000], Rotation: [0, 80, 90], StartDelay: 15 }
+      - { Type: corvette, Scale: 1, Speed: 200, Position: [-5000, -910, 5000], Rotation: [0, 80, 90], StartDelay: 16.6 }
+      - { Type: corvette, Scale: 1, Speed: 200, Position: [-5000, -490, 5000], Rotation: [0, 80, 90], StartDelay: 16.6 }
+      # two frigates
+      - { Type: frigate, Scale: 1, Speed: 200, Position: [-5000, -840, 5000], Rotation: [0, 80, 90], StartDelay: 31 }
+      - { Type: frigate, Scale: 1, Speed: 200, Position: [-5000, -560, 5000], Rotation: [0, 80, 90], StartDelay: 33.2 }
+      # the big ships
+      - { Type: cruiser, Scale: 1, Speed: 200, Position: [-5000, -700, 5000], Rotation: [0, 80, 90], StartDelay: 47 }
+      - { Type: battleship, Scale: 1, Speed: 200, Position: [-5000, -700, 5000], Rotation: [0, 80, 90], StartDelay: 63 }
+      - { Type: capital, Scale: 1, Speed: 200, Position: [-5000, -700, 5000], Rotation: [0, 80, 90], StartDelay: 80 }
+      # two frigates
+      - { Type: frigate, Scale: 1, Speed: 200, Position: [-5000, -840, 5000], Rotation: [0, 80, 90], StartDelay: 98 }
+      - { Type: frigate, Scale: 1, Speed: 200, Position: [-5000, -560, 5000], Rotation: [0, 80, 90], StartDelay: 100.2 }
+
+  # supply runs: now and then a freighter of the station's empire warps in beside it, coasts past and warps out
+  - Group:
+    Name: SupplyRun
+    Empire: StationBuild
+    AI:
+      - [IdlingInDeepSpace, [20, 40]]
+      - [WarpingIn, [1]]
+      - [ForwardCoast, [16]]
+      - [WarpingOut, [1]]
+    Objects:
+      - { Type: freighter, Scale: 1, Speed: 70, Position: [-1600, 300, 2700], Rotation: [0, 80, 90] }
 
   #- Group:
   #  Name: WarpingPatrolFleet2
@@ -113,19 +164,18 @@ Groups:
   #    Object: { Type: corvette, Speed: 100, Position: [-1900, -1000, 3500], Rotation: [-120, 150, -20] }
   #    Object: { Type: corvette, Speed: 100, Position: [-2100, -1200, 3600], Rotation: [-120, 150, -20] }
 
-  - Group:
-    Name: BackgroundFreighters_LeftToRight
-    DiverseShipEmpires: true
-    DisableJumpSfx: true
-    EngineTrails: true
-    AI:
-      - [ForwardCoast, [1, 130]]
-      - [WarpingOut, [1, 1]]
-      - [IdlingInDeepSpace, [10, 15]]
-      - [WarpingIn, [1, 1]]
-      - [GoToState, 0, 0]
-    ObjectGroups:
-      - { Type: freighter, Count: 48, Speed: [70, 110],  MinPos: [-15000, 1700,12000], MaxPos: [15000,2000,8000], Rotation: [0, 80, 90] }
-      - { Type: cruiser,   Count: 3,  Speed: [70, 100],  MinPos: [-15000, 1700,12000], MaxPos: [15000,2000,8000], Rotation: [0, 80, 90] }
-      - { Type: capital,   Count: 2,  Speed: [70, 100],  MinPos: [-15000, 1700,12000], MaxPos: [15000,2000,8000], Rotation: [0, 80, 90] }
-
+  #- Group:
+  #  Name: BackgroundFreighters_LeftToRight
+  #  DiverseShipEmpires: true
+  #  DisableJumpSfx: true
+  #  EngineTrails: true
+  #  AI:
+  #    - [ForwardCoast, [1, 130]]
+  #    - [WarpingOut, [1, 1]]
+  #    - [IdlingInDeepSpace, [10, 15]]
+  #    - [WarpingIn, [1, 1]]
+  #    - [GoToState, 0, 0]
+  #  ObjectGroups:
+  #    - { Type: freighter, Count: 48, Speed: [70, 110],  MinPos: [-15000, 1700,12000], MaxPos: [15000,2000,8000], Rotation: [0, 80, 90] }
+  #    - { Type: cruiser,   Count: 3,  Speed: [70, 100],  MinPos: [-15000, 1700,12000], MaxPos: [15000,2000,8000], Rotation: [0, 80, 90] }
+  #    - { Type: capital,   Count: 2,  Speed: [70, 100],  MinPos: [-15000, 1700,12000], MaxPos: [15000,2000,8000], Rotation: [0, 80, 90] }
