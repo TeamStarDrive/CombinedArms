@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Weapon xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Tag_Kinetic>true</Tag_Kinetic>
+  <Tag_Cannon>true</Tag_Cannon>
+
+  <UID>Magrail Rifle</UID>
+  <NameIndex>7319</NameIndex>
+  <GroundDescriptionIndex>7682</GroundDescriptionIndex>
+  <GroundDamageSoft>10</GroundDamageSoft>
+  <GroundDamageHard>22</GroundDamageHard>
+  <HitChance>55</HitChance>
+  <CritChance>5</CritChance>
+  <FireDelay>1</FireDelay>
+  <GroundTarget>Units</GroundTarget>
+  <GroundEffectiveRange>30</GroundEffectiveRange>
+  <GroundMaxRange>60</GroundMaxRange>
+  <GroundArmorPiercing>3</GroundArmorPiercing>
+  <GroundSpeed>-0.25</GroundSpeed>
+  <GroundCost>6</GroundCost>
+  <GroundMount>I</GroundMount>
+  <Hits>x</Hits>
+  <ShieldPenChance>5</ShieldPenChance>
+  <GroundPicture>GroundWeapons/MagrailRifle</GroundPicture>
+  <ProjectileSpeed>200</ProjectileSpeed>
+
+  <FireCueName>sd_troop_attack_01</FireCueName>
+  <DieCue>sd_weapon_flakcannon_explode_01</DieCue>
+  <MuzzleFlash>BallisticMuzzle</MuzzleFlash>
+  <Scale>0.9</Scale>
+  <ProjectileTexturePath>projTear_03_orange</ProjectileTexturePath>
+  <ModelPath>projTear</ModelPath>
+  <WeaponType>Ballistic Cannon</WeaponType>
+  <WeaponHitEffect>Kinetic_Hit_Armor</WeaponHitEffect>
+  <WeaponShieldHitEffect>Kinetic_Hit_Shield</WeaponShieldHitEffect>
+</Weapon>

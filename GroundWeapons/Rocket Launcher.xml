@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Weapon xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Tag_Guided>true</Tag_Guided>
+  <Tag_Missile>true</Tag_Missile>
+
+  <UID>Rocket Launcher</UID>
+  <NameIndex>7333</NameIndex>
+  <GroundDescriptionIndex>7689</GroundDescriptionIndex>
+  <GroundDamageSoft>10</GroundDamageSoft>
+  <GroundDamageHard>65</GroundDamageHard>
+  <HitChance>50</HitChance>
+  <CritChance>5</CritChance>
+  <FireDelay>3</FireDelay>
+  <ExplosionRadius>6</ExplosionRadius>
+  <GroundEffectiveRange>60</GroundEffectiveRange>
+  <GroundSpeed>-2</GroundSpeed>
+  <GroundCost>8</GroundCost>
+  <GroundMount>I</GroundMount>
+  <Hits>x</Hits>
+  <GroundMaxRange>75</GroundMaxRange>
+  <GroundPicture>GroundWeapons/RocketLauncher</GroundPicture>
+  <ProjectileSpeed>50</ProjectileSpeed>
+
+  <FireCueName>sd_weapon_rocket_01</FireCueName>
+  <DieCue>Explo1</DieCue>
+  <InFlightCue>sd_weapon_rocket_flight_01</InFlightCue>
+  <Scale>1.3</Scale>
+  <ProjectileTexturePath>missile_d</ProjectileTexturePath>
+  <ModelPath>missile</ModelPath>
+  <WeaponType>Missile</WeaponType>
+  <WeaponTrailEffect>RocketTrail</WeaponTrailEffect>
+</Weapon>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Weapon xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Tag_Energy>true</Tag_Energy>
+  <Tag_Cannon>true</Tag_Cannon>
+
+  <UID>Polaron Cannon</UID>
+  <NameIndex>7327</NameIndex>
+  <GroundDescriptionIndex>7697</GroundDescriptionIndex>
+  <GroundDamageSoft>20</GroundDamageSoft>
+  <GroundDamageHard>50</GroundDamageHard>
+  <HitChance>65</HitChance>
+  <CritChance>5</CritChance>
+  <FireDelay>0.8</FireDelay>
+  <GroundEffectiveRange>35</GroundEffectiveRange>
+  <GroundMaxRange>70</GroundMaxRange>
+  <GroundSpeed>-1</GroundSpeed>
+  <GroundCost>10</GroundCost>
+  <GroundMount>VA</GroundMount>
+  <Hits>x</Hits>
+  <AirborneSpeed>-5</AirborneSpeed>
+  <ShieldPenChance>100</ShieldPenChance>
+  <GroundArmorPiercing>1</GroundArmorPiercing>
+  <GroundPicture>GroundWeapons/PolaronCannon</GroundPicture>
+  <ProjectileSpeed>150</ProjectileSpeed>
+
+  <FireCueName>sd_weapon_photonmedium_alt1_01</FireCueName>
+  <DieCue>sd_weapon_impact_explode_01</DieCue>
+  <MuzzleFlash>EcannonMuzzle</MuzzleFlash>
+  <Light>Blue</Light>
+  <ProjectileTexturePath>projLong_02_blue</ProjectileTexturePath>
+  <ModelPath>projLong</ModelPath>
+  <WeaponType>Energy Cannon</WeaponType>
+</Weapon>

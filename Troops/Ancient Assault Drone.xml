@@ -1,0 +1,42 @@
+﻿<Troop>
+  <Name>Ancient Assault Drone</Name>
+  <Description>An ancient and deadly Remnant assault drone that flies above the field, very durable and highly mobile.</Description>
+  <TexturePath>Remnant/assaultdrone_idle01</TexturePath>
+  <Icon>remnant_drone</Icon>
+  <PaintHue>35</PaintHue>
+  <PaintHueRange>12</PaintHueRange>
+  <PaintMaxBrightness>0.85</PaintMaxBrightness>
+  <UnitBodyPictures>
+    <string>Troops/Fallen/AncientAssaultDrone1</string>
+    <string>Troops/Fallen/AncientAssaultDrone2</string>
+    <string>Troops/Fallen/AncientAssaultDrone3</string>
+  </UnitBodyPictures>
+
+  <RaceType>Remnant</RaceType>
+  <first_frame>1</first_frame>
+  <num_idle_frames>11</num_idle_frames>
+  <animated>true</animated>
+  <idle_x_offset>16</idle_x_offset>
+  <idle_y_offset>16</idle_y_offset>
+  <idle_path>Remnant/assaultdrone_idle</idle_path>
+
+  <sound_attack>sd_ground_remenantdefender_01</sound_attack>
+
+  <Cost>120</Cost>
+  <TeamCount>3</TeamCount>
+  <UnitHP>240</UnitHP>
+  <WeaponSlots>3</WeaponSlots>
+  <UnitDrawSize>1.5</UnitDrawSize>
+  <UnitSpeed>25</UnitSpeed>
+  <Movement>2</Movement>
+  <MaintenanceCost>1</MaintenanceCost>
+  <Range>1</Range>
+  <HardAttack>50</HardAttack>
+  <SoftAttack>40</SoftAttack>
+  <TargetType>Hard</TargetType>
+  <Airborne>true</Airborne>
+  <Class>Armor</Class>
+  <MovementCue>sd_tank_march_01</MovementCue>
+
+  <AttackTimerBase>10</AttackTimerBase>
+</Troop>

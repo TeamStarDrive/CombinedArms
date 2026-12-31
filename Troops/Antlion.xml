@@ -1,0 +1,33 @@
+﻿<Troop>
+  <Name>Antlion</Name>
+  <Description>Strange and violent creatures.</Description>
+  <TexturePath>Antlion/antlion_idle_01</TexturePath>
+  <Icon>antlion</Icon>
+  <UnitBodyPictures>
+    <string>Troops/Fallen/Antlion1</string>
+    <string>Troops/Fallen/Antlion2</string>
+  </UnitBodyPictures>
+  <first_frame>1</first_frame>
+  <RaceType>Unknown</RaceType>
+  <num_idle_frames>7</num_idle_frames>
+  <animated>true</animated>
+  <idle_x_offset>36</idle_x_offset>
+  <idle_y_offset>36</idle_y_offset>
+  <idle_path>Antlion/antlion_idle_</idle_path>
+
+  <sound_attack>heavy_1</sound_attack>
+  
+  <Cost>25</Cost>
+  <TeamCount>4</TeamCount>
+  <UnitHP>60</UnitHP>
+  <UnitDrawSize>1.5</UnitDrawSize>
+  <UnitSpeed>6</UnitSpeed>
+  <Movement>1</Movement>
+  <MaintenanceCost>1</MaintenanceCost>
+  <Range>1</Range>
+  <HardAttack>25</HardAttack>
+  <SoftAttack>45</SoftAttack>
+  <TargetType>Soft</TargetType>
+  <Class>Infantry</Class>
+  <MovementCue>sd_troop_march_01</MovementCue>
+</Troop>

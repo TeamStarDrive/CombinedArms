@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Weapon xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Tag_Energy>true</Tag_Energy>
+  <Tag_Cannon>true</Tag_Cannon>
+
+  <UID>Remnant Pulse Cannon</UID>
+  <NameIndex>7332</NameIndex>
+  <GroundDescriptionIndex>7700</GroundDescriptionIndex>
+  <GroundDamageSoft>15</GroundDamageSoft>
+  <GroundDamageHard>40</GroundDamageHard>
+  <HitChance>50</HitChance>
+  <CritChance>5</CritChance>
+  <FireDelay>0.4</FireDelay>
+  <ExplosionRadius>8</ExplosionRadius>
+  <GroundEffectiveRange>20</GroundEffectiveRange>
+  <GroundMaxRange>40</GroundMaxRange>
+  <GroundSpeed>-0.5</GroundSpeed>
+  <GroundCost>8</GroundCost>
+  <GroundMount>VA</GroundMount>
+  <Hits>x</Hits>
+  <AirborneSpeed>-0.5</AirborneSpeed>
+  <ShieldPenChance>10</ShieldPenChance>
+  <GroundArmorPiercing>2</GroundArmorPiercing>
+  <GroundPicture>GroundWeapons/RemnantPulseCannon</GroundPicture>
+  <ProjectileSpeed>200</ProjectileSpeed>
+
+  <FireCueName>sd_ground_remenantdefender_01</FireCueName>
+  <DieCue>sd_weapon_flakcannon_explode_01</DieCue>
+  <InFlightCue>sd_weapon_photon_flight_01</InFlightCue>
+  <MuzzleFlash>EcannonMuzzle</MuzzleFlash>
+  <Light>Blue</Light>
+  <Scale>2</Scale>
+  <Animated>1</Animated>
+  <Frames>31</Frames>
+  <AnimationPath>projBall_01_plasma_1/projBall_01_plasma_1_cc_</AnimationPath>
+  <LoopAnimation>1</LoopAnimation>
+  <ProjectileTexturePath>projTear_03_orange</ProjectileTexturePath>
+  <ModelPath>projBall</ModelPath>
+  <WeaponType>Energy Cannon</WeaponType>
+</Weapon>

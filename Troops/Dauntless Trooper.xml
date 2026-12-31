@@ -1,34 +1,34 @@
-﻿<Troop>
+<Troop>
   <Name>Dauntless Trooper</Name>
   <Description>These space marines form the backbone of Dauntless military forces throughout the galaxy</Description>
-  <TexturePath>marine_idle0000</TexturePath>
+  <TexturePath>Human/marine_idle0000</TexturePath>
   <Icon>marine</Icon>
-
+  <PaintHue>340</PaintHue>
+  <PaintHueRange>30</PaintHueRange>
+  <UnitBodyPictures>
+    <string>Troops/Fallen/SpaceMarine1</string>
+    <string>Troops/Fallen/SpaceMarine2</string>
+  </UnitBodyPictures>
 
   <RaceType>Dauntless</RaceType>
   <first_frame>0</first_frame>
   <num_idle_frames>4</num_idle_frames>
-  <num_attack_frames>10</num_attack_frames>
   <animated>true</animated>
   <idle_x_offset>16</idle_x_offset>
   <idle_y_offset>16</idle_y_offset>
-  <attack_width>96</attack_width>
-  <idle_path>marine_idle00</idle_path>
-  <attack_path>marine_attack00</attack_path>
+  <idle_path>Human/marine_idle00</idle_path>
 
   <sound_attack>sd_ground_humantrooper_01</sound_attack>
-  
-  <Cost>50</Cost>
-  <Strength>10</Strength>
-  <MaxStrength>10</MaxStrength>
+
+  <Cost>80</Cost>
+  <TeamCount>3</TeamCount>
+  <UnitHP>40</UnitHP>
+  <Movement>1</Movement>
   <MaintenanceCost>1</MaintenanceCost>
   <Range>1</Range>
-  <HardAttack>30</HardAttack>
-  <BoardingStrength>50</BoardingStrength>
-  <SoftAttack>35</SoftAttack>
+  <HardAttack>25</HardAttack>
+  <SoftAttack>40</SoftAttack>
   <TargetType>Soft</TargetType>
   <Class>Infantry</Class>
   <MovementCue>sd_mech_march_03</MovementCue>
-
-  
 </Troop>

@@ -1,0 +1,39 @@
+<Troop>
+  <Name>Chukk Claw Raider</Name>
+  <Description>A Chukk raider craft shaped like their starships, its gunmetal hull curving into hooked claws, that hovers above the field with a gun under its middle.</Description>
+  <TexturePath>ChukkClawRaider/clawraider_idle01</TexturePath>
+  <Icon>chukk_claw_raider</Icon>
+  <PaintGray>true</PaintGray>
+  <UnitBodyPictures>
+    <string>Troops/Fallen/ChukkClawRaider1</string>
+    <string>Troops/Fallen/ChukkClawRaider2</string>
+  </UnitBodyPictures>
+  <JetPoints>
+    <Vector2><X>56</X><Y>79</Y></Vector2>
+    <Vector2><X>71</X><Y>81</Y></Vector2>
+  </JetPoints>
+
+  <RaceType>Chukk</RaceType>
+  <first_frame>1</first_frame>
+  <num_idle_frames>4</num_idle_frames>
+  <animated>true</animated>
+  <idle_x_offset>0</idle_x_offset>
+  <idle_y_offset>0</idle_y_offset>
+  <idle_path>ChukkClawRaider/clawraider_idle</idle_path>
+  <LargeIdlePath>ChukkClawRaider/Large/clawraider_idle</LargeIdlePath>
+
+  <sound_attack>sd_ground_spidertank_01</sound_attack>
+
+  <Cost>120</Cost>
+  <TeamCount>3</TeamCount>
+  <UnitHP>240</UnitHP>
+  <WeaponSlots>2</WeaponSlots>
+  <UnitDrawSize>1.5</UnitDrawSize>
+  <UnitSpeed>25</UnitSpeed>
+  <HardAttack>50</HardAttack>
+  <SoftAttack>40</SoftAttack>
+  <TargetType>Hard</TargetType>
+  <Airborne>true</Airborne>
+  <Class>Armor</Class>
+  <MovementCue>sd_tank_march_01</MovementCue>
+</Troop>

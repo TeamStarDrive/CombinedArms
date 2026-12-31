@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Weapon xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Tag_Energy>true</Tag_Energy>
+  <Tag_Cannon>true</Tag_Cannon>
+
+  <UID>Laser Rifle</UID>
+  <NameIndex>7318</NameIndex>
+  <GroundDescriptionIndex>7680</GroundDescriptionIndex>
+  <GroundDamageSoft>6</GroundDamageSoft>
+  <GroundDamageHard>14</GroundDamageHard>
+  <HitChance>50</HitChance>
+  <CritChance>5</CritChance>
+  <FireDelay>1</FireDelay>
+  <GroundTarget>Units</GroundTarget>
+  <GroundEffectiveRange>25</GroundEffectiveRange>
+  <GroundMaxRange>50</GroundMaxRange>
+  <GroundCost>3</GroundCost>
+  <GroundMount>I</GroundMount>
+  <Hits>x</Hits>
+  <ProjectileSpeed>100</ProjectileSpeed>
+  <GroundPicture>GroundWeapons/LaserRifle</GroundPicture>
+
+  <FireCueName>weak laser</FireCueName>
+  <DieCue>energy_light_1</DieCue>
+  <MuzzleFlash>EcannonMuzzle</MuzzleFlash>
+  <Light>Red</Light>
+  <Scale>0.75</Scale>
+  <ProjectileTexturePath>projPulse_01_red_1</ProjectileTexturePath>
+  <ModelPath>projTear</ModelPath>
+  <WeaponType>Energy Cannon</WeaponType>
+</Weapon>

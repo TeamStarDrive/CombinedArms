@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Weapon xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Tag_Kinetic>true</Tag_Kinetic>
+  <Tag_Cannon>true</Tag_Cannon>
+
+  <UID>Hypervelocity Rifle</UID>
+  <NameIndex>7315</NameIndex>
+  <GroundDescriptionIndex>7683</GroundDescriptionIndex>
+  <GroundDamageSoft>13</GroundDamageSoft>
+  <GroundDamageHard>28</GroundDamageHard>
+  <HitChance>55</HitChance>
+  <CritChance>3</CritChance>
+  <FireDelay>0.3</FireDelay>
+  <GroundTarget>Units</GroundTarget>
+  <GroundEffectiveRange>35</GroundEffectiveRange>
+  <GroundMaxRange>60</GroundMaxRange>
+  <GroundArmorPiercing>3</GroundArmorPiercing>
+  <GroundSpeed>-0.5</GroundSpeed>
+  <GroundCost>8</GroundCost>
+  <GroundMount>I</GroundMount>
+  <Hits>x</Hits>
+  <ShieldPenChance>5</ShieldPenChance>
+  <GroundPicture>GroundWeapons/HypervelocityRifle</GroundPicture>
+  <ProjectileSpeed>100</ProjectileSpeed>
+
+  <FireCueName>sd_weapon_vulcan_shotgun_01</FireCueName>
+  <DieCue>sd_weapon_flakcannon_explode_01</DieCue>
+  <MuzzleFlash>BallisticMuzzle</MuzzleFlash>
+  <Scale>0.9</Scale>
+  <ProjectileTexturePath>projTear_03_orange</ProjectileTexturePath>
+  <ModelPath>projTear</ModelPath>
+  <WeaponType>Ballistic Cannon</WeaponType>
+  <WeaponHitEffect>Kinetic_Hit_Armor</WeaponHitEffect>
+  <WeaponShieldHitEffect>Kinetic_Hit_Shield</WeaponShieldHitEffect>
+</Weapon>

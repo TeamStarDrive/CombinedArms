@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Weapon xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Tag_Kinetic>true</Tag_Kinetic>
+  <Tag_Cannon>true</Tag_Cannon>
+
+  <UID>Rail Rifle</UID>
+  <NameIndex>7330</NameIndex>
+  <GroundDescriptionIndex>7681</GroundDescriptionIndex>
+  <GroundDamageSoft>8</GroundDamageSoft>
+  <GroundDamageHard>19</GroundDamageHard>
+  <HitChance>50</HitChance>
+  <CritChance>5</CritChance>
+  <FireDelay>0.9</FireDelay>
+  <GroundTarget>Units</GroundTarget>
+  <GroundEffectiveRange>25</GroundEffectiveRange>
+  <GroundMaxRange>45</GroundMaxRange>
+  <GroundArmorPiercing>1</GroundArmorPiercing>
+  <GroundSpeed>-0.25</GroundSpeed>
+  <GroundCost>4</GroundCost>
+  <GroundMount>I</GroundMount>
+  <Hits>x</Hits>
+  <ShieldPenChance>5</ShieldPenChance>
+  <GroundPicture>GroundWeapons/RailRifle</GroundPicture>
+  <ProjectileSpeed>200</ProjectileSpeed>
+
+  <FireCueName>sd_troop_attack_01</FireCueName>
+  <DieCue>sd_impact_bullet_small_01</DieCue>
+  <MuzzleFlash>BallisticMuzzle</MuzzleFlash>
+  <Scale>1</Scale>
+  <ProjectileTexturePath>superlong_yellow</ProjectileTexturePath>
+  <ModelPath>projTear</ModelPath>
+  <WeaponType>Ballistic Cannon</WeaponType>
+  <WeaponHitEffect>Kinetic_Hit_Armor</WeaponHitEffect>
+  <WeaponShieldHitEffect>Kinetic_Hit_Shield</WeaponShieldHitEffect>
+</Weapon>

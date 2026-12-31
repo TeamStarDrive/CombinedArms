@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Weapon xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Tag_Energy>true</Tag_Energy>
+  <Tag_Cannon>true</Tag_Cannon>
+
+  <UID>Photon Rifle</UID>
+  <NameIndex>7324</NameIndex>
+  <GroundDescriptionIndex>7686</GroundDescriptionIndex>
+  <GroundDamageSoft>15</GroundDamageSoft>
+  <GroundDamageHard>30</GroundDamageHard>
+  <HitChance>75</HitChance>
+  <CritChance>5</CritChance>
+  <FireDelay>2.5</FireDelay>
+  <GroundTarget>Units</GroundTarget>
+  <GroundEffectiveRange>50</GroundEffectiveRange>
+  <GroundMaxRange>60</GroundMaxRange>
+  <GroundSpeed>-0.5</GroundSpeed>
+  <GroundCost>7</GroundCost>
+  <GroundMount>I</GroundMount>
+  <Hits>x</Hits>
+  <SalvoTimer>1</SalvoTimer>
+  <SalvoCount>2</SalvoCount>
+  <GroundArmorPiercing>1</GroundArmorPiercing>
+  <GroundPicture>GroundWeapons/PhotonRifle</GroundPicture>
+  <ProjectileSpeed>50</ProjectileSpeed>
+
+  <FireCueName>sd_weapon_photon_flight_01</FireCueName>
+  <SalvoSoundInterval>2</SalvoSoundInterval>
+  <DieCue>sd_weapon_flakcannon_explode_01</DieCue>
+  <InFlightCue>sd_weapon_photon_flight_01</InFlightCue>
+  <MuzzleFlash>EcannonMuzzle</MuzzleFlash>
+  <Light>Blue</Light>
+  <Scale>2</Scale>
+  <Animated>1</Animated>
+  <Frames>31</Frames>
+  <AnimationPath>projBall_01_plasma_1/projBall_01_plasma_1_cc_</AnimationPath>
+  <LoopAnimation>1</LoopAnimation>
+  <ProjectileTexturePath>projTear_03_orange</ProjectileTexturePath>
+  <ModelPath>projBall</ModelPath>
+  <WeaponType>Energy Cannon</WeaponType>
+</Weapon>
