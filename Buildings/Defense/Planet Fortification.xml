@@ -3,12 +3,16 @@
 	<Description>This basic facility provides a barracks, armory, mess, firing range, and other facilities needed to train and equip infantry for ground combat. </Description>
 	<Cost>500</Cost>
     <Maintenance>2</Maintenance>	
-    <InvadeInjurePoints>2</InvadeInjurePoints>	
+    <GroundHP>5000</GroundHP>
+    <Attackable>true</Attackable>
+    <GroundArmor>10</GroundArmor>
+    <APResist>1</APResist>
+    <GroundWeaponSlots>4</GroundWeaponSlots>
+    <DefaultGroundWeapon>Basic Cannon</DefaultGroundWeapon>
+    <InterceptChance>20</InterceptChance>
 	<Icon>PF</Icon>
 	<PlanetaryShieldStrengthAdded>750</PlanetaryShieldStrengthAdded>
-	<Strength>50</Strength>
 	<Defense>50</Defense>
-	<CombatStrength>50</CombatStrength>
 	<SoftAttack>50</SoftAttack>
 	<HardAttack>50</HardAttack>
 	<NameTranslationIndex>50547</NameTranslationIndex>

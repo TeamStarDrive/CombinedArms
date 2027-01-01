@@ -3,8 +3,13 @@
   <Description>This basic facility provides a barracks, armory, mess, firing range, and other facilities needed to train and equip infantry for ground combat. </Description>
   <Cost>30</Cost>
   <Icon>military_outpost</Icon>
-  <Strength>25</Strength>
-  <CombatStrength>25</CombatStrength>
+  <GroundHP>2400</GroundHP>
+  <Attackable>true</Attackable>
+  <GroundArmor>10</GroundArmor>
+  <APResist>1</APResist>
+  <GroundWeaponSlots>2</GroundWeaponSlots>
+  <DefaultGroundWeapon>Basic Cannon</DefaultGroundWeapon>
+  <InterceptChance>5</InterceptChance>
   <SoftAttack>35</SoftAttack>
   <Defense>30</Defense>
   <HardAttack>35</HardAttack>
@@ -14,6 +19,4 @@
   <NameTranslationIndex>436</NameTranslationIndex>
   <DescriptionIndex>437</DescriptionIndex>
   <!--<ShortDescriptionIndex>438</ShortDescriptionIndex>-->
-  <DefenseShipsCapacity>4</DefenseShipsCapacity>
-  <DefenseShipsRole>fighter</DefenseShipsRole>    
 </Building>
